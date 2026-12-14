@@ -11,7 +11,16 @@ export interface StatusFilterProps
   onStatusChange: (status: StatusFilterValue) => void;
 }
 
-const statuses = ["all", "online", "offline", "busy"] as const satisfies readonly StatusFilterValue[];
+const statuses = [
+  "all",
+  "online",
+  "offline",
+  "busy",
+] as const satisfies readonly StatusFilterValue[];
+
+function isStatusFilterValue(value: string): value is StatusFilterValue {
+  return statuses.some((status) => status === value);
+}
 
 function StatusFilter({
   selectedStatus,
@@ -30,9 +39,13 @@ function StatusFilter({
         {...props}
         id={id}
         value={selectedStatus}
-        onChange={(event) =>
-          onStatusChange(event.target.value as StatusFilterValue)
-        }
+        onChange={(event) => {
+          const value = event.currentTarget.value;
+
+          if (isStatusFilterValue(value)) {
+            onStatusChange(value);
+          }
+        }}
         className={clsx(
           "rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100",
           className
