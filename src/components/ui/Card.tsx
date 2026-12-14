@@ -1,5 +1,6 @@
-﻿import type {
-  ComponentPropsWithoutRef,
+﻿
+import type {
+  ComponentProps,
   ElementType,
   ReactNode,
 } from "react";
@@ -18,7 +19,7 @@ type CardOwnProps<E extends ElementType> = {
 
 export type CardProps<E extends ElementType = "div"> =
   CardOwnProps<E> &
-    Omit<ComponentPropsWithoutRef<E>, keyof CardOwnProps<E>>;
+    Omit<ComponentProps<E>, keyof CardOwnProps<E>>;
 
 const PADDING = {
   none: "",

@@ -1,4 +1,5 @@
-﻿
+
+import { useRef } from "react";
 import {
   Alert,
   Button,
@@ -21,6 +22,9 @@ const districts: District[] = [
 const selectedDistrict: District = districts[0];
 
 export function ComponentTypeTests() {
+  const anchorRef = useRef<HTMLAnchorElement>(null);
+
+
   return (
     <div>
       <Button variant="primary" size="md">
@@ -37,7 +41,7 @@ export function ComponentTypeTests() {
         Section card
       </Card>
 
-      <Card as="a" href="/products">
+      <Card as="a" href="/products" ref={anchorRef}>
         Product link
       </Card>
 
@@ -73,6 +77,8 @@ const invalidInput = <Input name="email" />;
 
 // @ts-expect-error: href is not valid on a section element
 const invalidCard = <Card as="section" href="/products">Invalid section</Card>;
+
+
 
 const invalidSelect = (
   <Select<District>
