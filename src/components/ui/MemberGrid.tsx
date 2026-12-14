@@ -38,7 +38,7 @@ function MemberGrid({ members, className, ...props }: MemberGridProps) {
       {...props}
     >
       {members.map((member) => (
- <MemberCard key={member.id} memberId={member.id} {...member} />
+        <MemberCard key={member.id} memberId={member.id} {...member} />
       ))}
     </div>
   );
