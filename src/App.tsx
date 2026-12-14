@@ -381,7 +381,7 @@ function App() {
 
             <Card padding="lg">
               <Tabs defaultValue="overview">
-                <Tabs.List>
+               <Tabs.List label="Component documentation">
                   <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
                   <Tabs.Trigger value="features">Features</Tabs.Trigger>
                   <Tabs.Trigger value="details">Details</Tabs.Trigger>
