@@ -1,4 +1,5 @@
-﻿import type { ComponentProps, ReactNode } from "react";
+﻿
+import type { ComponentProps, ReactNode } from "react";
 import clsx from "clsx";
 import { useTabsContext } from "./TabsContext";
 
@@ -16,19 +17,17 @@ export function TabsContent({
   ...props
 }: TabsContentProps) {
   const { value: selectedValue } = useTabsContext();
-
-  if (selectedValue !== value) {
-    return null;
-  }
+  const isSelected = selectedValue === value;
 
   return (
     <div
+      {...props}
       role="tabpanel"
       id={`panel-${value}`}
       aria-labelledby={`tab-${value}`}
       tabIndex={0}
+      hidden={!isSelected}
       className={clsx("rounded-lg outline-none", className)}
-      {...props}
     >
       {children}
     </div>

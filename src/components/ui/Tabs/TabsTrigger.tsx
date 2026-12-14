@@ -1,4 +1,5 @@
-﻿import type { ComponentProps } from "react";
+﻿
+import type { ComponentProps, KeyboardEvent } from "react";
 import clsx from "clsx";
 import { useTabsContext } from "./TabsContext";
 
@@ -13,13 +14,77 @@ export function TabsTrigger({
   children,
   type = "button",
   onClick,
+  onKeyDown,
   ...props
 }: TabsTriggerProps) {
   const { value: selectedValue, onValueChange } = useTabsContext();
   const isSelected = selectedValue === value;
 
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    onKeyDown?.(event);
+
+    if (event.defaultPrevented) {
+      return;
+    }
+
+    const supportedKeys = [
+      "ArrowRight",
+      "ArrowLeft",
+      "Home",
+      "End",
+    ];
+
+    if (!supportedKeys.includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const tabList = event.currentTarget.parentElement;
+
+    if (!tabList) {
+      return;
+    }
+
+    const tabs = Array.from(
+      tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+    ).filter((tab) => !tab.disabled);
+
+    const currentIndex = tabs.indexOf(event.currentTarget);
+
+    if (currentIndex === -1 || tabs.length === 0) {
+      return;
+    }
+
+    let nextIndex = currentIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (currentIndex + 1) % tabs.length;
+        break;
+
+      case "ArrowLeft":
+        nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        break;
+
+      case "Home":
+        nextIndex = 0;
+        break;
+
+      case "End":
+        nextIndex = tabs.length - 1;
+        break;
+    }
+
+    const nextTab = tabs[nextIndex];
+
+    nextTab?.focus();
+    nextTab?.click();
+  }
+
   return (
     <button
+      {...props}
       type={type}
       id={`tab-${value}`}
       role="tab"
@@ -35,9 +100,12 @@ export function TabsTrigger({
       )}
       onClick={(event) => {
         onClick?.(event);
-        onValueChange(value);
+
+        if (!event.defaultPrevented) {
+          onValueChange(value);
+        }
       }}
-      {...props}
+      onKeyDown={handleKeyDown}
     >
       {children}
     </button>
