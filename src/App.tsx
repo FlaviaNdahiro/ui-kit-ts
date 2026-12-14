@@ -6,6 +6,7 @@ import {
   Input,
   MemberCount,
   MemberGrid,
+  List,
   SearchBar,
   Select,
   StatusBadge,
@@ -358,6 +359,19 @@ function App() {
                 <p className="mt-2 text-sm text-slate-500">
                   Renders as a link to the Team Directory.
                 </p>
+              </Card>
+              <Card padding="lg">
+                <h3 className="mb-3 font-semibold">Generic List</h3>
+                <List<District>
+                  items={DISTRICTS}
+                  getKey={(district) => district.id}
+                  renderItem={(district) => (
+                    <span className="text-sm text-slate-700">
+                      {district.name}
+                    </span>
+                  )}
+                  itemClassName="rounded-md bg-slate-50 px-3 py-2"
+                />
               </Card>
             </div>
           </section>

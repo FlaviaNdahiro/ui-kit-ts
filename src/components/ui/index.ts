@@ -10,6 +10,9 @@ export type { InputProps } from "./Input";
 export { default as Card } from "./Card";
 export type { CardProps, CardPadding } from "./Card";
 
+export { default as List } from "./List";
+export type { ListProps } from "./List";
+
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./Tabs";
 export type {
   TabsProps,
