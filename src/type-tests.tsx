@@ -1,8 +1,10 @@
-﻿import {
+﻿
+import {
   Alert,
   Button,
   Card,
   Input,
+  List,
   Select,
 } from "./components/ui";
 
@@ -47,6 +49,12 @@ export function ComponentTypeTests() {
         getLabel={(district) => district.name}
         getKey={(district) => district.id}
       />
+
+      <List<District>
+        items={districts}
+        getKey={(district) => district.id}
+        renderItem={(district) => <span>{district.name}</span>}
+      />
     </div>
   );
 }
@@ -78,9 +86,19 @@ const invalidSelect = (
   />
 );
 
+const invalidList = (
+  <List<District>
+    // @ts-expect-error: List items must be District objects
+    items={["Gasabo", "Kicukiro"]}
+    getKey={(district) => district.id}
+    renderItem={(district) => district.name}
+  />
+);
+
 void invalidButton;
 void invalidButtonSize;
 void invalidAlert;
 void invalidInput;
 void invalidCard;
 void invalidSelect;
+void invalidList;
